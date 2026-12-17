@@ -1,0 +1,33 @@
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Client data
+data/
+*.csv
+*.xlsx
+*.parquet
+
+# Local databases
+*.duckdb
+*.db
+
+# Secrets
+.env
+.env.*
+
+# Logs and generated files
+*.log
+.pytest_cache/
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# VS Code local settings
+.vscode/
