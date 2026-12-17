@@ -2,6 +2,7 @@
 import duckdb
 import pandas as pd
 import pandera.pandas as pa
+import pytest
 
 
 def test_duckdb():
@@ -21,7 +22,10 @@ def test_pandas():
 
 def test_pandera():
     schema = pa.DataFrameSchema({
-        "quantity": pa.Column(int)
+        "quantity": pa.Column(
+            int,
+            checks=pa.Check.ge(0)
+        )
     })
 
     df = pd.DataFrame({
@@ -31,3 +35,19 @@ def test_pandera():
     validated = schema.validate(df)
 
     assert len(validated) == 2
+
+
+def test_pandera_rejects_invalid_data():
+    schema = pa.DataFrameSchema({
+        "quantity": pa.Column(
+            int,
+            checks=pa.Check.ge(0)
+        )
+    })
+
+    invalid_df = pd.DataFrame({
+        "quantity": [100, -50]
+    })
+
+    with pytest.raises(pa.errors.SchemaError):
+        schema.validate(invalid_df)

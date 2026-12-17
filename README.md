@@ -3,7 +3,7 @@
 ## Project Overview
 
 HarvestIQ is a data and analytics platform
-developed for Bansal and Sons Commission Agents.
+developed for Ankit Bansal.
 
 Phase 1 focuses on building a reliable data
 foundation and market analytics platform using
@@ -23,31 +23,31 @@ public market price information.
 
 ## Environment Setup
 
-Clone the repository:
+Clone the repository: 
 
-    git clone 
+git clone  https://github.com/Prince-1302/HarvestIQ.git
 
-Navigate to the project:
+Navigate to the project:      
+   
+ cd HarvestIQ
 
-    cd HarvestIQ
+Create virtual environment: 
 
-Create virtual environment:
+ python -m venv .venv
 
-    python -m venv .venv
+Activate on Windows:   
 
-Activate on Windows:
+.venv\Scripts\Activate.ps1
 
-    .venv\Scripts\Activate.ps1
+Install dependencies:  
 
-Install dependencies:
+python -m pip install -r requirements.txt
 
-    python -m pip install -r requirements.txt
+## Verify Installation     
 
-## Verify Installation
+ python --version
 
-    python --version
-
-    python -c "import duckdb, pandas, pandera; print('Setup successful')"
+python -c "import duckdb, pandas, pandera; print('Setup successful')"
 
 ## Project Objective
 
