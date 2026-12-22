@@ -1,3 +1,98 @@
+
+## 11. How to Set Up the Project on Another Computer
+
+### Step 1: Get the GitHub repository
+
+Clone the project:
+
+    git clone https://github.com/Prince-1302/HarvestIQ.git
+
+Open the project folder in VS Code and switch to:
+
+    git checkout task/loading-validation
+
+### Step 2: Set up Python
+
+Use Python 3.11 and create a virtual environment:
+
+    py -3.11 -m venv .venv
+
+Activate it:
+
+    .\.venv\Scripts\Activate.ps1
+
+Install the required packages:
+
+    pip install pandas duckdb
+
+If requirements.txt is available, install the complete project dependencies using:
+
+    pip install -r requirements.txt
+
+### Step 3: Obtain the original client data
+
+Download all 12 monthly CSV files from the team's approved private sharing location.
+
+Save them inside:
+
+    Data/BANSAL_paddy_wheat_book_Dec25_Nov26/
+
+Do not upload the original client data to the public GitHub repository.
+
+### Step 4: Update the local data path
+
+Open:
+
+    tests/Loading_twelve_monthly_Files.py
+
+Update DATA_FOLDER to:
+
+    DATA_FOLDER = Path(
+        "Data/BANSAL_paddy_wheat_book_Dec25_Nov26"
+    )
+
+This assumes the data folder is inside the project root.
+
+### Step 5: Recreate the database
+
+Run:
+
+    python tests/Loading_twelve_monthly_Files.py
+
+This creates the local DuckDB database and loads all 1,265 records.
+
+### Step 6: Generate reconciliation reports
+
+Run:
+
+    python tests/create_loading_report.py
+
+This generates the file-wise reconciliation and row-accounting reports inside data/processed/.
+
+### Step 7: Continue with the next project task
+
+The next team member can use the raw_transaction table in DuckDB as the starting point for their assigned work.
+
+The database can be queried using Python and DuckDB. There is no need to repeat the initial loading process if the local database already exists and is up to date.
+
+### Important Notes
+
+- Each team member needs their own local Python environment.
+- Original client CSV files must be shared privately.
+- The database and generated reports are stored locally.
+- Do not commit confidential client data or database files to public GitHub.
+- Keep the original source files unchanged.
+
+
+
+
+
+--------------------------------------------------------------------------------
+
+
+
+
+
 # Task 1 – Data Loading and Reconciliation Handover
 
 **Project:** HarvestIQ – Data Foundation and Market Analysis  
