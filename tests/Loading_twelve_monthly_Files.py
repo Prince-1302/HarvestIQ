@@ -6,7 +6,7 @@ import duckdb
 print("Loading Script started")
 
 # Folder containing the 12 original monthly CSV files
-DATA_FOLDER = Path("/Data/BANSAL_paddy_wheat_book_Dec25_Nov26"
+DATA_FOLDER = Path(r"F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26"
 )
 
 # Local database location
