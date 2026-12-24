@@ -6,8 +6,7 @@ import duckdb
 print("Loading Script started")
 
 # Folder containing the 12 original monthly CSV files
-DATA_FOLDER = Path(r"F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26"
-)
+DATA_FOLDER = Path("data/raw")
 
 # Local database location
 DB_FOLDER = Path("data/processed")
@@ -17,8 +16,10 @@ DB_PATH = DB_FOLDER / "harvestiq.duckdb"
 
 CSV_FILES = sorted(DATA_FOLDER.glob("*.csv"))
 
-if not CSV_FILES:
-    raise FileNotFoundError("No CSV files found in the data folder.")
+if len(CSV_FILES) != 12:
+    raise ValueError(
+        f"Expected 12 monthly CSV files, found {len(CSV_FILES)}."
+    )
 
 print(f"Total CSV files found: {len(CSV_FILES)}")
 
