@@ -157,13 +157,13 @@ This confirms that the original CSV files match their recorded checksum baseline
 
 Script                                  Purpose
 
-tests/inspect_monthly_files.py          Inspects monthly source files and their structure.
+loading_tests_task1/inspect_monthly_files.py          Inspects monthly source files and their structure.
 
-tests/Loading_twelve_monthly_Files.py   Loads the monthly transaction files into DuckDB.
+loading_tests_task1/Loading_twelve_monthly_Files.py   Loads the monthly transaction files into DuckDB.
 
-tests/create_loading_report.py          Generates loading reconciliation and row-accounting reports.
+loading_tests_task1/create_loading_report.py          Generates loading reconciliation and row-accounting reports.
 
-tests/check_raw_file_checksums.py       Creates and verifies SHA-256 checksums for source files.
+loading_tests_task1/check_raw_file_checksums.py       Creates and verifies SHA-256 checksums for source files.
 
 8. Generated Evidence Files
 
