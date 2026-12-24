@@ -1,146 +1,238 @@
+HarvestIQ – Week 2, Task 1
 
-## 11. How to Set Up the Project on Another Computer
+Monthly Transaction Data Loading and Reconciliation Handover
 
-### Step 1: Get the GitHub repository
+Project: HarvestIQ – Bansal and Sons Commission Agents
+Task: Week 2 – Task 1: Load all twelve monthly transaction files and reconcile row counts
+Reporting period: December 2025 – November 2026
+Status: Technical loading and reconciliation completed
+Date: 24 December 2026
 
-Clone the project:
+1. Task Objective
 
-    git clone https://github.com/Prince-1302/HarvestIQ.git
+The objective of Task 1 was to load all twelve monthly transaction CSV files into the HarvestIQ raw data layer while preserving the original source files and ensuring that every source row was accounted for.
 
-Open the project folder in VS Code and switch to:
+The task required us to demonstrate that:
 
-    git checkout task/loading-validation
+All twelve monthly files were loaded.
 
-### Step 2: Set up Python
+The original row count of each file matched the number of rows loaded into the raw database table.
 
-Use Python 3.11 and create a virtual environment:
+Loaded rows and set-aside rows accounted for every source row, with zero unaccounted rows.
 
-    py -3.11 -m venv .venv
+Original source files remained unchanged, verified through SHA-256 checksums.
 
-Activate it:
+2. Source Data Overview
 
-    .\.venv\Scripts\Activate.ps1
+Number of monthly CSV files: 12
 
-Install the required packages:
+Reporting period: December 2025 to November 2026
 
-    pip install pandas duckdb
+Number of columns in each source file: 18
 
-If requirements.txt is available, install the complete project dependencies using:
+Total source data rows: 1,265 (excluding headers)
 
-    pip install -r requirements.txt
+2.1 Source Data Column Structure
 
-### Step 3: Obtain the original client data
+The original monthly CSV files contain the following 18 columns:
 
-Download all 12 monthly CSV files from the team's approved private sharing location.
+No.	Column name	Description
+1	TXN_NO	    Transaction number
+2	TXN_DATE	Transaction date
+3	TYPE	    Transaction type
+4	PARTY_CODE	Party identifier
+5	PARTY_NAME	Party name
+6	MOBILE	    Mobile number
+7	VILLAGE	    Village
+8	VARIETY	    Crop variety
+9	GRADE	    Crop grade
+10	QTY	        Transaction quantity
+11	UNIT	    Quantity unit
+12	RATE	    Transaction rate
+13	AMOUNT	    Transaction amount
+14	MARKET	    Market name
+15	PAY_DATE	Payment date
+16	REMARKS	    Additional remarks
+17	MOISTURE	Moisture percentage
+18	COMMISSION	Commission information
+	Total	    18 columns
 
-Save them inside:
+The source CSV headers and original files were retained without modification.
 
-    Data/BANSAL_paddy_wheat_book_Dec25_Nov26/
+3. Monthly Loading and Reconciliation Results
 
-Do not upload the original client data to the public GitHub repository.
+All twelve monthly files were loaded into the raw_transaction table in DuckDB.
 
-### Step 4: Update the local data path
+The following table compares the original source row counts with the loaded row counts.
 
-Open:
+No.	Month	Original rows	Loaded rows	Set aside	Difference
+1	Dec 2025	44	44	0	0
+2	Jan 2026	22	22	0	0
+3	Feb 2026	24	24	0	0
+4	Mar 2026	31	31	0	0
+5	Apr 2026	271	271	0	0
+6	May 2026	189	189	0	0
+7	Jun 2026	31	31	0	0
+8	Jul 2026	24	24	0	0
+9	Aug 2026	29	29	0	0
+10	Sep 2026	89	89	0	0
+11	Oct 2026	278	278	0	0
+12	Nov 2026	233	233	0	0
+	Total	1,265	1,265	0	0
 
-    tests/Loading_twelve_monthly_Files.py
+Reconciliation result: All twelve monthly files have the status RECONCILED.
 
-Update DATA_FOLDER to:
+The reconciliation condition was:
 
-    DATA_FOLDER = Path(
-        "Data/BANSAL_paddy_wheat_book_Dec25_Nov26"
-    )
+Original rows = Loaded rows + Set-aside rows
 
-This assumes the data folder is inside the project root.
+For every monthly file, the difference was zero.
 
-### Step 5: Recreate the database
+4. Row-Level Accounting
 
-Run:
+A row-accounting report was generated to maintain traceability of the source records.
 
-    python tests/Loading_twelve_monthly_Files.py
+The report includes:
 
-This creates the local DuckDB database and loads all 1,265 records.
+source_file: Original monthly CSV filename.
 
-### Step 6: Generate reconciliation reports
+source_row_number: Source row reference.
 
-Run:
+loading_status: Loading outcome.
 
-    python tests/create_loading_report.py
+loading_note: Loading-related information.
 
-This generates the file-wise reconciliation and row-accounting reports inside data/processed/.
+Verified results:
 
-### Step 7: Continue with the next project task
+Total row-accounting records: 1,265
 
-The next team member can use the raw_transaction table in DuckDB as the starting point for their assigned work.
+Records marked LOADED: 1,265
 
-The database can be queried using Python and DuckDB. There is no need to repeat the initial loading process if the local database already exists and is up to date.
+Records marked SET_ASIDE: 0
 
-### Important Notes
+Unaccounted records: 0
 
-- Each team member needs their own local Python environment.
-- Original client CSV files must be shared privately.
-- The database and generated reports are stored locally.
-- Do not commit confidential client data or database files to public GitHub.
-- Keep the original source files unchanged.
+All 1,265 source rows were accounted for as loaded.
 
+The loading note indicates that validation is pending. This is intentional because column-level validation and data-quality review are separate activities.
 
+5. Database Verification
 
---------------------------------------------------------------------------------
+Database: data/processed/harvestiq.duckdb
+Table: raw_transaction
 
-# Task 1 – Data Loading and Reconciliation Handover
+The database was independently queried in read-only mode after loading.
 
-1. Objective
-Load the 12 monthly Bansal and Sons transaction CSV files (December 2025–November 2026) into DuckDB and confirm that every source row is accounted for and the original files remain unchanged.
+Verification results:
 
-2. Source data
-- 12 monthly CSV files
-- 18 columns in each file
-- 1,265 total transaction rows
-Month	Rows	Month	Rows
-Dec 2025	44	Jun 2026	31
-Jan 2026	22	Jul 2026	24
-Feb 2026	24	Aug 2026	29
-Mar 2026	31	Sep 2026	89
-Apr 2026	271	Oct 2026	278
-May 2026	189	Nov 2026	233
-Total	1,265		
+Expected table found: raw_transaction
 
-3. Work completed
-- Loaded all 12 CSV files into data/processed/harvestiq.duckdb.
-- Created the raw_transaction table.
-- Added source_file and source_row_number to trace each loaded row to its source.
-- Compared source and database row counts for every month.
-- Recorded SHA-256 checksums before a fresh loading run and verified them afterwards.
-Reconciliation result
-Check	Result
-Source rows	1,265
-Rows loaded	1,265
-Rows set aside during loading	0
-Unaccounted rows	0
-Monthly files reconciled	12 of 12
-Checksum matches	12 of 12
-Result: All source rows were accounted for, and all 12 original CSV files remained unchanged.
+Total database records: 1,265
 
-4. Scripts
-Script	Purpose
-tests/inspect_monthly_files.py	Inspects the monthly CSV files
-tests/Loading_twelve_monthly_Files.py	Loads the files into DuckDB
-tests/create_loading_report.py	Creates row-reconciliation reports
-tests/check_raw_file_checksums.py	Checks that original CSV files are unchanged
+Monthly database counts: Matched all twelve source-file counts.
 
-5. Run instructions
-Keep the original client CSV files in the local Data/BANSAL_paddy_wheat_book_Dec25_Nov26 folder. Do not commit client data, the DuckDB database, or generated reports to GitHub.
+Database total: Matched the total source row count.
 
-From the project root, activate the virtual environment and run:
-python tests/Loading_twelve_monthly_Files.py
-python tests/create_loading_report.py
-python tests/check_raw_file_checksums.py verify
-The checksum baseline command is only needed to create a new baseline before a fresh loading run:
-python tests/check_raw_file_checksums.py baseline
-If running the project on another computer, update the data-folder path in the scripts if necessary.
+6. Original Source File Integrity – SHA-256 Verification
 
-6. Important scope note
-This handover confirms loading, row reconciliation and file-integrity checks only. It does not mean data-quality validation is complete. Duplicate or test rows, missing values, invalid dates, unusual values, business rules, unit conversions and anonymisation still need to be checked separately.
+A SHA-256 checksum baseline was maintained for the twelve original monthly CSV files.
 
-7. Handover status
-Task 1 loading and reconciliation is complete and ready for the next stage. The validation work listed above remains separate.
+The checksum verification script compared the saved baseline against the current source files.
+
+Verification results:
+
+Files checked: 12
+
+Matching checksums: 12
+
+Mismatched checksums: 0
+
+Terminal verification result:
+
+SUCCESS: All original CSV files are unchanged.
+
+This confirms that the original CSV files match their recorded checksum baseline.
+
+7. Scripts Used
+
+Script                                  Purpose
+
+tests/inspect_monthly_files.py          Inspects monthly source files and their structure.
+
+tests/Loading_twelve_monthly_Files.py   Loads the monthly transaction files into DuckDB.
+
+tests/create_loading_report.py          Generates loading reconciliation and row-accounting reports.
+
+tests/check_raw_file_checksums.py       Creates and verifies SHA-256 checksums for source files.
+
+8. Generated Evidence Files
+
+File                                                Purpose
+
+data/processed/loading_reconciliation_by_file.csv   Monthly original-versus-loaded row-count reconciliation.
+
+data/processed/row_accounting.csv                   Row-level loading status and source traceability.
+
+data/processed/raw_checksums_before.csv             SHA-256 baseline for the original monthly files.
+
+data/processed/harvestiq.duckdb                     Local DuckDB database containing the raw transaction table.
+
+The database and source data are retained locally and should not be committed to a public repository.
+
+9. Final Loading Summary
+
+Metric	Verified result
+Monthly files received	    12
+Columns per source file	    18
+Total source rows	        1,265
+Total loaded rows	        1,265
+Corrected rows during loading	0
+Set-aside rows	            0
+Unaccounted rows	        0
+SHA-256 checksum matches	12/12
+DuckDB records	            1,265
+Reconciliation status	RECONCILED
+
+10. Scope and Handover Boundaries
+
+This task covers source-file loading, row-count reconciliation, row accounting, and original-file integrity verification.
+
+The following activities are outside the scope of Task 1 and remain part of the wider team workflow:
+
+Column-level data validation and data-quality checks.
+
+Duplicate and test/demo transaction investigation.
+
+Row classification as loaded, corrected, or set aside following review.
+
+Quantity standardisation and farmer identifier coding.
+
+Market data integration and business analytics.
+
+The current loading report records all source rows as LOADED, with zero corrections and zero set-aside rows. This is a loading outcome, not confirmation that all records have passed subsequent business or data-quality validation.
+
+11. Final Task 1 Outcome
+
+The technical loading and reconciliation requirements have been completed and verified.
+
+Acceptance criterion
+
+Result
+
+All twelve monthly files loaded                 Completed
+
+Original and loaded row counts reconciled       Completed
+
+Loaded plus set-aside equals source rows        Completed
+
+Zero unaccounted rows                           Verified
+
+Original files unchanged                        Verified by 12 matching checksums
+
+Raw database total matches source total         Verified: 1,265 rows
+
+Monthly database counts match source files      Verified
+
+Final status: Task 1 – Technical loading and reconciliation completed. Supporting scripts and evidence reports are available for team review and handover.
+
+Confidentiality note: Original client transaction files and the local DuckDB database contain client data. They should remain in the approved project environment and must not be uploaded to a public GitHub repository.
