@@ -1,0 +1,12 @@
+check,actual,expected,status
+Raw and clean record reconciliation,1265,1265,PASS
+Valid standardized quantities,1265,1265,PASS
+Missing or invalid quantities,0,0,PASS
+Non-positive quantities,0,0,PASS
+Quantity conversion accuracy,0,0,PASS
+Standard unit is Qtl,1 distinct unit(s): Qtl to Qtl,One unit: Qtl,PASS
+Restricted personal-information columns,None,None,PASS
+Unique farmer mappings,378 total; 378 unique source; 378 unique IDs,All counts equal,PASS
+Farmer identifier accounting,1215 coded; 50 missing,1265 total,PASS
+Crop classification completeness,"{'Wheat': 522, 'Paddy': 743}",1265 classified records,PASS
+Original source-file checksums,12 unchanged; 0 changed; 0 missing,12 unchanged; 0 changed; 0 missing,PASS
