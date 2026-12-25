@@ -6,21 +6,24 @@ import duckdb
 print("Loading Script started")
 
 # Folder containing the 12 original monthly CSV files
-PROJECT_ROOT = Path(__file__).resolve().parent
+# Resolve paths relative to the repository root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DATA_FOLDER = ( PROJECT_ROOT/"Data"/"BANSAL_paddy_wheat_book_Dec25_Nov26")
-
+# Folder containing the 12 original monthly CSV files
+DATA_FOLDER = PROJECT_ROOT / "data" / "raw"
 
 # Local database location
-DB_FOLDER = Path("data/processed")
+DB_FOLDER = PROJECT_ROOT / "data" / "processed"
 DB_FOLDER.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = DB_FOLDER / "harvestiq.duckdb"
 
 CSV_FILES = sorted(DATA_FOLDER.glob("*.csv"))
 
-if not CSV_FILES:
-    raise FileNotFoundError("No CSV files found in the data folder.")
+if len(CSV_FILES) != 12:
+    raise ValueError(
+        f"Expected 12 monthly CSV files, found {len(CSV_FILES)}."
+    )
 
 print(f"Total CSV files found: {len(CSV_FILES)}")
 
