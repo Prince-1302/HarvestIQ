@@ -5,9 +5,9 @@ import csv
 import sys
 
 # Original monthly CSV folder
-DATA_FOLDER = Path(
-    r"F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26"
-)
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+DATA_FOLDER = ( PROJECT_ROOT/"Data"/"BANSAL_paddy_wheat_book_Dec25_Nov26")
 
 # Where the checksum record will be saved
 OUTPUT_FOLDER = Path("data/processed")
@@ -85,8 +85,8 @@ def verify_checksums():
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ("baseline", "verify"):
-        print("Use: python tests/check_raw_file_checksums.py baseline")
-        print("Or:  python tests/check_raw_file_checksums.py verify")
+        print("Use: python loading_tests_task1/check_raw_file_checksums.py baseline")
+        print("Or:  python loading_tests_task1/check_raw_file_checksums.py verify")
     elif sys.argv[1] == "baseline":
         save_baseline()
     else:

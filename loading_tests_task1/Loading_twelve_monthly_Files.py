@@ -6,10 +6,14 @@ import duckdb
 print("Loading Script started")
 
 # Folder containing the 12 original monthly CSV files
-DATA_FOLDER = Path("data/raw")
+# Resolve paths relative to the repository root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Folder containing the 12 original monthly CSV files
+DATA_FOLDER = PROJECT_ROOT / "data" / "raw"
 
 # Local database location
-DB_FOLDER = Path("data/processed")
+DB_FOLDER = PROJECT_ROOT / "data" / "processed"
 DB_FOLDER.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = DB_FOLDER / "harvestiq.duckdb"
