@@ -1,4 +1,4 @@
-﻿# HarvestIQ - Task 4
+# HarvestIQ - Task 4
 ## Quantity Standardisation and Farmer Data Privacy
 
 Date: 25 December 2026
@@ -71,7 +71,7 @@ Two tables were created:
 - farmer_code_mapping
 - clean_transactions
 
-All clean quantities are stored in QTY_QTL, with UNIT set to Qtl.
+All clean quantities are stored in qty_qtl, with UNIT set to Qtl.
 
 ### 9. Validation Results
 
