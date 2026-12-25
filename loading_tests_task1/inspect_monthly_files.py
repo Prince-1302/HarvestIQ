@@ -1,7 +1,10 @@
 from pathlib import Path
 import pandas as pd
 
-DATA_FOLDER = Path("F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26/")
+# Original monthly CSV folder
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+DATA_FOLDER = ( PROJECT_ROOT/"Data"/"BANSAL_paddy_wheat_book_Dec25_Nov26")
 
 # Find all CSV files
 csv_files = sorted(DATA_FOLDER.glob("*.csv"))

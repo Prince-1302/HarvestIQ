@@ -5,9 +5,9 @@ import csv
 import sys
 
 # Original monthly CSV folder
-DATA_FOLDER = Path(
-    r"F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26"
-)
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+DATA_FOLDER = ( PROJECT_ROOT/"Data"/"BANSAL_paddy_wheat_book_Dec25_Nov26")
 
 # Where the checksum record will be saved
 OUTPUT_FOLDER = Path("data/processed")

@@ -4,9 +4,10 @@ import pandas as pd
 import duckdb
 
 # Project paths
-DATA_FOLDER = Path(
-    r"F:\OneDrive\HarvestIQ Internship LogicVeda\HarvestIQ-1\Data\BANSAL_paddy_wheat_book_Dec25_Nov26"
-)
+# Original monthly CSV folder
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+DATA_FOLDER = ( PROJECT_ROOT/"Data"/"BANSAL_paddy_wheat_book_Dec25_Nov26")
 
 DB_PATH = Path("data/processed/harvestiq.duckdb")
 OUTPUT_FOLDER = Path("data/processed")
