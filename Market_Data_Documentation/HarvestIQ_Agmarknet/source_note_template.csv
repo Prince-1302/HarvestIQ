@@ -1,0 +1,4 @@
+dataset_file,source_name,source_url,download_date,date_coverage_in_file,market_or_scope,notes
+Agmarknet original source file 1,Agmarknet,TO BE FILLED FROM ACTUAL DOWNLOAD HISTORY,TO BE FILLED - DO NOT ESTIMATE,Verify from original file,Ludhiana district / markets represented in source file,Keep original file unchanged; record exact URL and download timestamp.
+Agmarknet original source file 2,Agmarknet,TO BE FILLED FROM ACTUAL DOWNLOAD HISTORY,TO BE FILLED - DO NOT ESTIMATE,Verify from original file,Ludhiana district / markets represented in source file,Add one row per original public file.
+Agmarknet original source file 3,Agmarknet,TO BE FILLED FROM ACTUAL DOWNLOAD HISTORY,TO BE FILLED - DO NOT ESTIMATE,Verify from original file,Ludhiana district / markets represented in source file,Add/remove rows to match the actual raw files.

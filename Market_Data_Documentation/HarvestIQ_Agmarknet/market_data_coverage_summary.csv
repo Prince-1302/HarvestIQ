@@ -1,0 +1,9 @@
+dataset_scope,commodity_or_group,total_records,unique_available_dates,earliest_date,latest_date,notes
+Broader processed dataset,All commodities / markets in processed file,604,,2025-12-02,2026-11-26,Overall range shown in validation output
+Broader processed dataset,Paddy (Common),392,,,,Commodity count shown; regenerate exact commodity date range from final CSV
+Broader processed dataset,Wheat,196,,,,Commodity count shown; regenerate exact commodity date range from final CSV
+Broader processed dataset,Paddy (Basmati),16,,,,The 16 records are also the Khanna APMC subset shown
+Khanna APMC subset,Paddy (Basmati),16,16,2025-12-02,2026-01-08,16 distinct available dates
+Khanna APMC subset,Paddy (Common),0,0,,,No matching Khanna records found in available dataset
+Khanna APMC subset,Wheat,0,0,,,No matching Khanna records found in available dataset
+Khanna APMC coverage window,All requested commodities,16,16,2025-12-01,2026-11-30,349 dates with no matching Khanna record; missing does not prove no trading

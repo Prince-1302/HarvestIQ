@@ -1,0 +1,12 @@
+scope,check,result,status,interpretation
+Processed broader dataset,Total records,604,PASS,Count shown in terminal output
+Processed broader dataset,Duplicate rows,0,PASS,No duplicate rows reported
+Processed broader dataset,Invalid dates,0,PASS,No invalid dates reported
+Processed broader dataset,Missing values in displayed checked columns,0,PASS,"Commodity_Code, District, Grade, Market, Max_Price, Min_Price, Modal_Price, State, Variety, Source_File"
+Processed broader dataset,Invalid price records,0,PASS,No invalid price records reported
+Processed broader dataset,Min_Price range,1461–3900,PASS,Displayed minimum and maximum
+Processed broader dataset,Max_Price range,1461–3900,PASS,Displayed minimum and maximum
+Processed broader dataset,Modal_Price range,1461.0–3900.0,PASS,Displayed minimum and maximum
+Khanna APMC subset,Records,16,INFO,All records are Paddy (Basmati)
+Khanna APMC subset,Available dates,16,INFO,16 unique dates from 2025-12-02 to 2026-01-08
+Khanna APMC coverage,Dates without matching records,349,COVERAGE GAP,Within configured 2025-12-01 to 2026-11-30 window; not proof of no trading
