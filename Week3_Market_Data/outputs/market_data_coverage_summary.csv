@@ -1,0 +1,4 @@
+Commodity,Total_Records,Earliest_Date,Latest_Date,Unique_Markets,Khanna_Records,Other_Market_Records,Arrival_Quantity_Available,Project_Period,Full_12_Month_Coverage
+Paddy(Common),392,2026-10-01,2026-11-26,16,0,392,False,2025-12-01 to 2026-11-30,False
+Wheat,196,2026-04-11,2026-07-31,14,0,196,False,2025-12-01 to 2026-11-30,False
+Paddy(Basmati),16,2025-12-02,2026-01-08,1,16,0,False,2025-12-01 to 2026-11-30,False
