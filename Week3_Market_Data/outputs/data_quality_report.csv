@@ -1,4 +1,0 @@
-Commodity,Total_Records,Missing_Arrival_Dates,Missing_Market,Missing_Min_Price,Missing_Max_Price,Missing_Modal_Price,Arrival_Quantity_Column_Present,Khanna_Records
-Paddy(Common),392,0,0,0,0,0,False,0
-Wheat,196,0,0,0,0,0,False,0
-Paddy(Basmati),16,0,0,0,0,0,False,16
