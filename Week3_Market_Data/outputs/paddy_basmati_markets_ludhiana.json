@@ -1,0 +1,32 @@
+{
+    "output": {
+        "type": "success",
+        "message": "Data exists",
+        "data": [
+            {
+                "census_state_id": 3,
+                "census_district_id": 41,
+                "market_id": 237,
+                "market_name": "Khanna"
+            },
+            {
+                "census_state_id": 3,
+                "census_district_id": 41,
+                "market_id": 238,
+                "market_name": "Jagraon"
+            },
+            {
+                "census_state_id": 3,
+                "census_district_id": 41,
+                "market_id": 1595,
+                "market_name": "Doraha"
+            },
+            {
+                "census_state_id": 3,
+                "census_district_id": 41,
+                "market_id": 1747,
+                "market_name": "Mullanpur"
+            }
+        ]
+    }
+}
